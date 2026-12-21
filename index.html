@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Sensus Penduduk Indonesia 2010–2020</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div>
+        <h1>Penduduk Indonesia: Sensus 2010 dan 2020</h1>
+        <p class="sub">Data resmi Badan Pusat Statistik (BPS), 34 provinsi, dikelompokkan per wilayah kepulauan</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter data">
+        <label>Wilayah
+          <select id="filterRegion"></select>
+        </label>
+        <button id="resetBtn" type="button">Atur ulang</button>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Ringkasan KPI">
+      <article class="kpi"><span class="kpi-label">Penduduk 2020</span><strong id="kpi2020">-</strong></article>
+      <article class="kpi"><span class="kpi-label">Penduduk 2010</span><strong id="kpi2010">-</strong></article>
+      <article class="kpi"><span class="kpi-label">Pertambahan 2010–2020</span><strong id="kpiDiff">-</strong></article>
+      <article class="kpi"><span class="kpi-label">Pertumbuhan 10 tahun</span><strong id="kpiGrowth">-</strong></article>
+    </section>
+
+    <p class="highlight" id="highlight" aria-live="polite"></p>
+
+    <main class="charts">
+      <section class="card c-bar">
+        <h2>Penduduk per provinsi: 2010 vs 2020</h2>
+        <p class="hint" id="barHint"></p>
+        <div class="chart-box tall"><canvas id="barChart" role="img" aria-label="Bar chart penduduk per provinsi tahun 2010 dan 2020"></canvas></div>
+        <div class="info-panel" id="barInfo" aria-live="polite"></div>
+      </section>
+
+      <section class="card c-pie">
+        <h2 id="pieTitle">Porsi penduduk 2020</h2>
+        <p class="hint" id="pieHint"></p>
+        <div class="chart-box tall"><canvas id="pieChart" role="img" aria-label="Pie chart porsi penduduk 2020"></canvas></div>
+        <div class="info-panel" id="pieInfo" aria-live="polite"></div>
+      </section>
+
+      <section class="card c-line">
+        <h2>Total penduduk Indonesia pada setiap sensus, 1961–2020</h2>
+        <p class="hint">Data nasional, tidak terpengaruh filter wilayah. Garis kedua menunjukkan pertumbuhan dibanding sensus sebelumnya.</p>
+        <div class="chart-box"><canvas id="lineChart" role="img" aria-label="Line chart total penduduk Indonesia per sensus 1961 sampai 2020"></canvas></div>
+        <div class="info-panel" id="lineInfo" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <section class="sources">
+      <h2>Sumber data</h2>
+      <ul>
+        <li>Penduduk per provinsi (Sensus 2010 dan 2020): rilis BPS, <a href="https://www.bps.go.id/pressrelease/2021/01/21/1854/hasil-sensus-penduduk-2020.html" target="_blank" rel="noopener">Berita Resmi Statistik: Hasil Sensus Penduduk 2020</a>.</li>
+        <li>Total penduduk nasional per sensus 1961–2020: tabel BPS <a href="https://www.bps.go.id/statictable/2009/02/20/1267/penduduk-indonesia-menurut-provinsi-1971-1980-1990-1995-2000-dan-2010.html" target="_blank" rel="noopener">Jumlah Penduduk Hasil SP dan SUPAS menurut Provinsi, 1971–2015</a>.</li>
+        <li>Catatan: Kalimantan Utara baru berdiri pada 2012, jadi penduduknya pada 2010 masih tercatat di Kalimantan Timur. Pembagian provinsi mengikuti sensus 2020 (34 provinsi).</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
