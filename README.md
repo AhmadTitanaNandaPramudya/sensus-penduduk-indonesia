@@ -63,3 +63,6 @@ Satu garis menunjukkan total penduduk (sumbu kiri) dan garis lain menunjukkan pe
 - Tooltip saat kursor diarahkan ke grafik
 - Panel detail saat grafik diklik atau diketuk
 - Tampilan responsif untuk desktop, tablet, dan ponsel
+
+Link deployment aplikasi : https://sensus-penduduk-indonesia.vercel.app/
+
